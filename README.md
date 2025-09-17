@@ -2,6 +2,35 @@
 
 This guide provides a step-by-step process to resolve common compilation errors when building the `carla-ros-bridge`. These issues often arise from outdated build configurations, Python package conflicts, and missing dependency declarations in the source code.
 
+## Prerequisites
+* Audience: ROS 2 developers on Ubuntu 22.04 (Jammy)
+* Summary:
+    - This document explains how to resolve common build failures of carla-ros-bridge on ROS 2 Humble:
+        1) Update outdated CMake minimum version in carla_msgs.
+        2) Pin Python 'empy' to a ROS 2–compatible 3.x release.
+        3) Fix incorrect header include path and declare missing 'tf2_eigen' dependency.
+        4) Clean, source, and rebuild the workspace with colcon.
+
+* Assumptions:
+    - OS: Ubuntu 22.04 LTS (Jammy)
+    - ROS: ROS 2 Humble Hawksbill installed from packages
+    - Workspace root: ~/carla-ros-bridge
+
+* Build Environment (reference)
+    - Operating System: Ubuntu 22.04 LTS (Jammy)
+    - ROS 2: Humble Hawksbill (/opt/ros/humble)
+    - Shell: bash (with `source /opt/ros/humble/setup.bash` before building)
+    - Compiler: GCC 11.x (default on Ubuntu 22.04) or Clang 14.x
+    - CMake: >= 3.8 (system default on 22.04 is typically 3.22.x)
+    - Python: 3.10.x
+    - Pip: pip3 (ensure 'empy==3.3.4')
+    - Build tool: colcon (colcon-common-extensions recommended)
+    - Essential packages: build-essential, python3-pip, python3-colcon-common-extensions
+    - Notable ROS dependencies: tf2, tf2_eigen, pcl (as used by pcl_recorder)
+
+* Scope:
+    - Targets Ubuntu 22.04 + ROS 2 Humble only. Steps may differ for other distributions or ROS releases.
+
 ---
 
 ## Step 1: Fix Outdated CMake Version Requirement
